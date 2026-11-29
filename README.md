@@ -10,43 +10,43 @@ Se comprueba con `systemctl status ssh` que el servidor SSH está activo (`activ
 
 Con `sudo apt install -y wget net-tools` se instala `net-tools`, que XAMPP necesita. `wget` ya estaba instalado.
 
-![Dependencias de XAMPP](Captura_de_pantalla_2026-11-27_175929.png)
+![Dependencias de XAMPP](1LDAP.png)
 
 ## 3. Descarga del instalador de XAMPP
 
 Se descarga con `wget` el instalador de XAMPP 8.2.12 para Linux desde SourceForge (153 MB). El archivo se guarda con el nombre `download`.
 
-![Descarga del instalador](Captura_de_pantalla_2026-11-27_181825.png)
+![Descarga del instalador](2LDAP.png)
 
 ## 4. Instalación de XAMPP
 
 Se renombra el archivo descargado, se le dan permisos de ejecución con `chmod +x` y se lanza el instalador con `sudo`. El asistente instala XAMPP en `/opt/lampp` y termina con *Setup has finished installing XAMPP*.
 
-![Instalación de XAMPP](Captura_de_pantalla_2026-11-27_183735.png)
+![Instalación de XAMPP](3LDAP.png)
 
 ## 5. Arranque de XAMPP
 
 Con `sudo /opt/lampp/lampp start` se arrancan los servicios y con `lampp status` se comprueba que Apache, MySQL y ProFTPD están en marcha.
 
-![Servicios de XAMPP en marcha](Captura_de_pantalla_2026-11-27_184306.png)
+![Servicios de XAMPP en marcha](4LDAP.png)
 
 ## 6. Apache responde
 
 Con `curl -sL http://localhost` se comprueba desde la propia VM que Apache sirve la página de bienvenida de XAMPP.
 
-![Apache respondiendo](Captura_de_pantalla_2026-11-27_185336.png)
+![Apache respondiendo](5LDAP.png)
 
 ## 7. Página de XAMPP desde el navegador
 
 Se abre `http://localhost:8080` en el navegador de Windows (puerto redirigido a la VM) y aparece la página *Welcome to XAMPP for Linux 8.2.12*.
 
-![Página de bienvenida de XAMPP](Captura_de_pantalla_2026-11-27_185714.png)
+![Página de bienvenida de XAMPP](6LDAP.png)
 
 ## 8. Contenido del directorio LDAP
 
 Con `sudo slapcat` se muestra el contenido del directorio LDAP: el dominio `dc=midominio,dc=local` y las unidades organizativas `Usuarios` y `Grupos`.
 
-![slapcat](Captura_de_pantalla_2026-11-27_190537.png)
+![slapcat](7LDAP.png)
 
 ## 9. Instalación del cliente LDAP (nslcd)
 
